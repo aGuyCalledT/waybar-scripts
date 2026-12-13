@@ -147,6 +147,15 @@ ShellRoot {
         function clear(): void { Notifs.clearAll(); }
         function dnd(): void { Notifs.setDnd(!Config.doNotDisturb); }
     }
+    // open any menu-bar popover, e.g. `qs -c macos ipc call popup open wifi 1700`
+    IpcHandler {
+        target: "popup"
+        function open(name: string, x: int): void {
+            const s = shell.focusedScreen();
+            ShellState.toggle(name, s?.name ?? "", x);
+        }
+        function close(): void { ShellState.close(); }
+    }
     IpcHandler {
         target: "brightness"
         function up(): void { Brightness.step(0.0625); }

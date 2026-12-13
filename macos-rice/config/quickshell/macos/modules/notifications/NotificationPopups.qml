@@ -14,7 +14,14 @@ PanelWindow {
     id: root
 
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
-    visible: list.count > 0 && ShellState.popup !== "notifications"
+    // stays mapped a moment after the last banner so it can slide out
+    property bool hasBanners: Notifs.popups.length > 0
+    visible: (hasBanners || linger.running) && ShellState.popup !== "notifications"
+    onHasBannersChanged: if (!hasBanners) linger.restart()
+    Timer {
+        id: linger
+        interval: 400
+    }
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.namespace: "macos-notifications"
@@ -23,15 +30,15 @@ PanelWindow {
     anchors.right: true
     margins.top: Theme.menuBarHeight
     implicitWidth: 360 + 60
-    implicitHeight: Math.min(list.contentHeight + 60, (screen?.height ?? 1080) - 120)
+    implicitHeight: Math.max(200, Math.min(bannerList.contentHeight + 60, (screen?.height ?? 1080) - 120))
 
-    mask: Region { item: list.contentItem }
+    mask: Region { item: bannerList.contentItem }
     BackgroundEffect.blurRegion: Region {
-        regions: list.contentItem.children.filter(c => c.blur !== undefined).map(c => c.blur)
+        regions: bannerList.contentItem.children.filter(c => c.blur !== undefined).map(c => c.blur)
     }
 
     ListView {
-        id: list
+        id: bannerList
         x: 30
         y: 10
         width: 360

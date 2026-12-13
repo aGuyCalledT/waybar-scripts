@@ -87,8 +87,47 @@ Scope {
             property string pending: ""
             Connections {
                 target: root
-                function onPathChanged() { win.show(root.path); }
+                function onPathChanged() {
+                    win.show(root.path);
+                    probe.measure(root.path);
+                }
             }
+            // Measure how bright the strip under the menu bar is, so the menu
+            // bar can use white or black text like macOS does (first screen).
+            Canvas {
+                id: probe
+                width: 64
+                height: 36
+                opacity: 0
+                enabled: false
+                visible: win.modelData === Quickshell.screens[0]
+                property string src: ""
+                onImageLoaded: requestPaint()
+                onPaint: {
+                    if (!src || !isImageLoaded(src))
+                        return;
+                    const ctx = getContext("2d");
+                    ctx.drawImage(src, 0, 0, width, height);
+                    const px = ctx.getImageData(0, 0, width, 2).data;
+                    let lum = 0;
+                    for (let i = 0; i < px.length; i += 4)
+                        lum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+                    lum /= (px.length / 4) * 255;
+                    Theme.wallpaperTone = lum < 0.6 ? 1 : 0;
+                }
+                function measure(p) {
+                    if (!visible || !p)
+                        return;
+                    if (src)
+                        unloadImage(src);
+                    src = "file://" + p;
+                    loadImage(src);
+                    if (isImageLoaded(src))
+                        requestPaint();
+                }
+                Component.onCompleted: measure(root.path)
+            }
+
             Component.onCompleted: if (root.path) a.source = "file://" + root.path
             function show(p) {
                 const url = "file://" + p;

@@ -117,7 +117,8 @@ Item {
             height: 38
             radius: 8
             color: "transparent"
-            visible: root.notification.image !== ""
+            // only real pictures (album art, screenshots…), not the app icon again
+            visible: root.notification.image !== "" && !root.notification.image.startsWith("image://icon/")
             Image {
                 anchors.fill: parent
                 source: root.notification.image

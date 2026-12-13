@@ -21,7 +21,9 @@ Singleton {
     readonly property bool dark: appearanceFile.text().trim() !== "light"
 
     function setDark(value) {
-        Quickshell.execDetached([root.scripts + "/macos/appearance.sh", value ? "dark" : "light"]);
+        // the script themes GTK/Qt/kitty too; without it at least the shell switches
+        Quickshell.execDetached(["sh", "-c", 's="$1/macos/appearance.sh"; if [ -x "$s" ]; then "$s" "$2"; else mkdir -p "$3" && echo "$2" > "$3/appearance"; fi',
+            "sh", root.scripts, value ? "dark" : "light", root.stateDir]);
     }
 
     FileView {
@@ -98,9 +100,13 @@ Singleton {
     readonly property color selection:    accent   // menu highlight is the accent colour, like macOS
 
     // The menu bar sits directly on the wallpaper (macOS 26 removes its
-    // background); our wallpapers are dark in Dark Mode, light in Light Mode.
-    readonly property color menuBarText:  dark ? "#FFFFFF" : Qt.rgba(0, 0, 0, 0.88)
-    readonly property color menuBarPill:  dark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(0, 0, 0, 0.10)
+    // background), so like macOS its text follows the brightness of the
+    // wallpaper behind it. Wallpaper.qml measures the top strip and sets
+    // wallpaperTone (-1 unknown, 0 light, 1 dark).
+    property int wallpaperTone: -1
+    readonly property bool menuBarDark: wallpaperTone === -1 ? dark : wallpaperTone === 1
+    readonly property color menuBarText:  menuBarDark ? "#FFFFFF" : Qt.rgba(0, 0, 0, 0.88)
+    readonly property color menuBarPill:  menuBarDark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(0, 0, 0, 0.10)
 
     // ── Shape ─────────────────────────────────────────────────────────────
     readonly property int menuBarHeight: 30

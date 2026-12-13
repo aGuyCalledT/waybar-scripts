@@ -14,7 +14,7 @@ Item {
     signal closed
 
     width: 230
-    height: list.implicitHeight + 10
+    height: menuList.implicitHeight + 10
 
     readonly property string appId: entry?.appId ?? ""
     readonly property var windows: entry?.kind === "app" ? Hypr.windowsOf(appId) : []
@@ -67,7 +67,7 @@ Item {
         shadowOffset: 8
     }
     MenuList {
-        id: list
+        id: menuList
         x: 5
         y: 5
         width: parent.width - 10

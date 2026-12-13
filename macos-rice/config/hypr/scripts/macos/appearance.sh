@@ -96,6 +96,10 @@ done
 if [ -f "$HOME/.config/qt6ct/qt6ct.conf" ]; then
     sed -i "s/^icon_theme=.*/icon_theme=$icons/" "$HOME/.config/qt6ct/qt6ct.conf"
 fi
+# theme folder names differ between WhiteSur builds
+for cand in "$kv" "$( [ "$mode" = dark ] && echo WhiteSur-dark || echo WhiteSur-light )" WhiteSur; do
+    if [ -d "/usr/share/Kvantum/$cand" ] || [ -d "$HOME/.config/Kvantum/$cand" ]; then kv="$cand"; break; fi
+done
 if [ -f "$HOME/.config/Kvantum/kvantum.kvconfig" ]; then
     sed -i "s/^theme=.*/theme=$kv/" "$HOME/.config/Kvantum/kvantum.kvconfig"
 fi

@@ -74,19 +74,19 @@ Column {
         visible: Net.wifiEnabled
         width: parent.width
         height: Math.min(contentHeight, 290)
-        contentHeight: list.implicitHeight
+        contentHeight: netList.implicitHeight
         clip: true
         boundsBehavior: Flickable.StopAtBounds
 
         Column {
-            id: list
+            id: netList
             width: parent.width
             Repeater {
                 model: Net.networks.filter(n => !n.connected && n.name !== "")
                 delegate: Column {
                     id: netRow
                     required property var modelData
-                    width: list.width
+                    width: netList.width
                     ListRow {
                         width: parent.width
                         icon: netRow.modelData.signalStrength > 0.66 ? "wifi" : netRow.modelData.signalStrength > 0.33 ? "wifi_2_bar" : "wifi_1_bar"
@@ -113,7 +113,7 @@ Column {
                         height: visible ? 34 : 0
                         MacTextField {
                             id: pw
-                            width: list.width - 41 - joinBtn.width - 16
+                            width: netList.width - 41 - joinBtn.width - 16
                             anchors.verticalCenter: parent.verticalCenter
                             placeholder: "Password"
                             password: true

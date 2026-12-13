@@ -64,7 +64,7 @@ Scope {
                     anchors.fill: parent
                     visible: !Config.menuBar.showBackground
                     gradient: Gradient {
-                        GradientStop { position: 0.0; color: Theme.dark ? Qt.rgba(0, 0, 0, 0.22) : Qt.rgba(1, 1, 1, 0.18) }
+                        GradientStop { position: 0.0; color: Theme.menuBarDark ? Qt.rgba(0, 0, 0, 0.22) : Qt.rgba(1, 1, 1, 0.18) }
                         GradientStop { position: 1.0; color: "transparent" }
                     }
                 }
@@ -145,7 +145,7 @@ Scope {
                                     iconName: trayItem.modelData.icon
                                     layer.enabled: true
                                     layer.effect: MultiEffect {
-                                        brightness: Theme.dark ? 1.0 : -1.0
+                                        brightness: Theme.menuBarDark ? 1.0 : -1.0
                                         saturation: -1.0
                                     }
                                 }
@@ -249,7 +249,7 @@ Scope {
                                 text: "VPN"
                                 size: 9.5
                                 weightValue: Font.Black
-                                color: Theme.dark ? "black" : "white"
+                                color: Theme.menuBarDark ? "black" : "white"
                             }
                         }
                     }

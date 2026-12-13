@@ -46,6 +46,6 @@ Item {
         size: 12
         color: root.color
         style: Text.Outline
-        styleColor: Theme.withAlpha(Theme.dark ? "black" : "white", 0.4)
+        styleColor: Theme.withAlpha(Theme.menuBarDark ? "black" : "white", 0.4)
     }
 }
