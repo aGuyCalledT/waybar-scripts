@@ -16,7 +16,8 @@ PanelWindow {
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
     // stays mapped a moment after the last banner so it can slide out
     property bool hasBanners: Notifs.popups.length > 0
-    visible: (hasBanners || linger.running) && ShellState.popup !== "notifications"
+    // step aside while a status-area popover (Control Center, Wi-Fi…) is open
+    visible: (hasBanners || linger.running) && (ShellState.popup === "" || ShellState.popup.startsWith("menu:"))
     onHasBannersChanged: if (!hasBanners) linger.restart()
     Timer {
         id: linger

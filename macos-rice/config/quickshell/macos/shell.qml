@@ -93,6 +93,12 @@ ShellRoot {
     }
     GlobalShortcut {
         appid: "macos"
+        name: "shortcuts"
+        description: "Keyboard shortcuts"
+        onPressed: ShellState.shortcuts = !ShellState.shortcuts
+    }
+    GlobalShortcut {
+        appid: "macos"
         name: "toggleDock"
         description: "Turn Dock hiding on/off"
         onPressed: {

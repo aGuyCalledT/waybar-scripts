@@ -227,6 +227,6 @@ cat <<MSG
   If Hyprland is already running: hyprctl reload, then: qs -c macos -d
 
   ⌘ is the Super key:  ⌘Space Spotlight · ⌘Tab apps · ⌃⌘↑ Mission Control
-  ⌘A Control Center · ⌘N Notification Center · ⌥⌃⌘A Dark/Light · ⌘/ in Help for all shortcuts
+  ⌘A Control Center · ⌘N Notification Center · ⌥⌃⌘A Dark/Light · ⌘/ all shortcuts
   Personal settings: ~/.config/hypr/user.lua and ~/.config/macos-rice/shell.json
 MSG

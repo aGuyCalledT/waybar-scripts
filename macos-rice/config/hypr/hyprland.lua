@@ -407,6 +407,7 @@ hl.bind("F3",                     shell("missionControl"), { description = "Miss
 hl.bind(CMD .. " + A",            shell("controlCenter"),  { description = "Control Center" })
 hl.bind(CMD .. " + N",            shell("notificationCenter"), { description = "Notification Center" })
 hl.bind(CMD .. " + ALT + escape", shell("forceQuit"),      { description = "Force Quit Applications" })
+hl.bind(CMD .. " + slash",        shell("shortcuts"),      { description = "Keyboard shortcuts" })
 hl.bind(CMD .. " + CTRL + D",     shell("toggleDock"),     { description = "Toggle Dock hiding" })
 hl.bind(CMD .. " + ALT + D",      shell("toggleDock"),     { description = "Toggle Dock hiding" })
 hl.bind(CMD .. " + ALT + P",      shell("power"),          { description = "Shut Down dialog" })

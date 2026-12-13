@@ -164,7 +164,7 @@ Singleton {
     }
 
     readonly property var help: [
-        { text: "Keyboard Shortcuts", shortcut: "", action: () => ShellState.shortcuts = true },
+        { text: "Keyboard Shortcuts", shortcut: "⌘/", action: () => ShellState.shortcuts = true },
         { separator: true },
         { text: "Hyprland Wiki", action: () => Quickshell.execDetached(["xdg-open", "https://wiki.hypr.land"]) },
         { text: "Quickshell Docs", action: () => Quickshell.execDetached(["xdg-open", "https://quickshell.org/docs"]) },

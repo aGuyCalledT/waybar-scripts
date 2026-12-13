@@ -27,13 +27,17 @@ Item {
     signal hideTooltip
     signal openMenu(Item item, var d)
 
-    height: size
+    // every slot is as tall as a fully magnified icon so the Row lines the
+    // icons up along their bottom edge, like the real Dock
+    height: dock.big
     implicitWidth: size + 4
 
     // ── Separator ─────────────────────────────────────────────────────
     Rectangle {
         visible: root.kind === "separator"
-        anchors.centerIn: parent
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: root.dock.base * 0.11
         width: 1
         height: root.dock.base * 0.78
         color: Theme.dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.18)

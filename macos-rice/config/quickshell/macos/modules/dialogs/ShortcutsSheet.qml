@@ -17,7 +17,7 @@ DialogWindow {
         { title: "System", rows: [
             ["⌘ Space", "Spotlight"], ["⌘ Tab", "Switch apps"], ["⌃⌘ ↑ / F3", "Mission Control"],
             ["⌘ N", "Notification Center"], ["⌘ A", "Control Center"], ["⌥⌘ ⎋", "Force Quit"],
-            ["⌃⌘ Q / ⌘ L", "Lock Screen"], ["⌥⌃⌘ A", "Toggle Dark Mode"], ["⌃⌥ Space", "Next input source"]
+            ["⌃⌘ Q / ⌘ L", "Lock Screen"], ["⌥⌃⌘ A", "Toggle Dark Mode"], ["⌘ /", "This overview"], ["⌃⌥ Space", "Next input source"]
         ] },
         { title: "Windows", rows: [
             ["⌘ Q", "Quit app"], ["⌘ W", "Close window"], ["⌘ M", "Minimize"], ["⌘ H", "Hide app"],
