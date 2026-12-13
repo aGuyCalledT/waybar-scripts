@@ -1,0 +1,32 @@
+{
+    "pinned": ["org.gnome.Nautilus", "firefox", "kitty", "org.gnome.Calendar", "org.gnome.TextEditor", "code", "spotify", "steam", "org.gnome.Settings"],
+    "doNotDisturb": false,
+    "nightShift": false,
+    "dock": {
+        "iconSize": 54,
+        "magnification": true,
+        "magnifiedSize": 86,
+        "autohide": false,
+        "showRecents": true,
+        "minimizeIntoApp": false
+    },
+    "menuBar": {
+        "showBackground": false,
+        "use24Hour": true,
+        "showSeconds": false,
+        "showDate": true,
+        "showBatteryPercentage": true,
+        "showInputSource": true,
+        "showNowPlaying": true
+    },
+    "general": {
+        "hotCorners": true,
+        "weatherLocation": "",
+        "terminal": "kitty",
+        "fileManager": "nautilus",
+        "hiddenSinks": [],
+        "vpnService": "protonvpn.service",
+        "secondaryMonitor": "DP-2",
+        "secondaryMonitorMode": "2560x1440@170,0x0,1.0"
+    }
+}

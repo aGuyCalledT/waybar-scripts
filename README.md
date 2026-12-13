@@ -1,4 +1,6 @@
 # waybar-scripts
+
+> **New:** [`macos-rice/`](macos-rice/) is a complete macOS-style Hyprland desktop (Quickshell shell, themes, installer) that also uses these scripts. See its README.
 this collection contains bash scripts for automation and waybar integration on a hyperland linux system
 
 ### auto-bluetooth.sh
@@ -12,7 +14,7 @@ toggles between keyboard layouts.
 ### overview.sh
 gathers system metrics including cpu usage, ram, temperature, and disk space for waybar tooltips.
 ### secondary-screen-toggle.sh
-enables or disables a specific secondary monitor.
+enables or disables a specific secondary monitor (works with the Lua config of hyprland 0.55+ and with older versions).
 ### sound-toggle.sh
 cycles through valid audio output sinks.
 ### vpn-network.sh

@@ -1,0 +1,15 @@
+[SddmGreeterTheme]
+Name=macOS (macos-rice)
+Description=A macOS-style login screen: blurred wallpaper, clock, avatar and a glass password pill
+Author=macos-rice
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/aguycalledt/waybar-scripts
+Screenshot=background.jpg
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=macos
+Theme-API=2.0
+QtVersion=6
